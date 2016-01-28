@@ -1,1064 +1,770 @@
+﻿#System.Interactive
 
-# System.Interactive
 
-
-## T:System.Linq.EnumerableEx
-
+##Linq.EnumerableEx
+            
 Provides a set of additional static methods that allow querying enumerable sequences.
+        
+###Methods
 
 
-### M:System.Linq.EnumerableEx.Buffer``1(source, count)
-
-Generates a sequence of non-overlapping adjacent buffers over the source sequence.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| count | *System.Int32*<br>Number of elements for allocated buffers. |
-
-
-#### Returns
-
-Sequence of buffers containing source sequence elements.
-
-
-### M:System.Linq.EnumerableEx.Buffer``1(source, count, skip)
-
-Generates a sequence of buffers over the source sequence, with specified length and possible overlap.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| count | *System.Int32*<br>Number of elements for allocated buffers. |
-| skip | *System.Int32*<br>Number of elements to skip between the start of consecutive buffers. |
-
-
-#### Returns
-
-Sequence of buffers containing source sequence elements.
-
-
-### M:System.Linq.EnumerableEx.Case``2(System.Func{``0},System.Collections.Generic.IDictionary{``0,System.Collections.Generic.IEnumerable{``1}})
-
-Returns a sequence from a dictionary based on the result of evaluating a selector function.
-
-| Name | Description |
-| ---- | ----------- |
-| selector | *Unknown type*<br>Selector function used to pick a sequence from the given sources. |
-| sources | *Unknown type*<br>Dictionary mapping selector values onto resulting sequences. |
-
-
-#### Returns
-
-The source sequence corresponding with the evaluated selector value; otherwise, an empty sequence.
-
-
-### M:System.Linq.EnumerableEx.Case``2(System.Func{``0},System.Collections.Generic.IDictionary{``0,System.Collections.Generic.IEnumerable{``1}},System.Collections.Generic.IEnumerable{``1})
-
-Returns a sequence from a dictionary based on the result of evaluating a selector function, also specifying a default sequence.
-
-| Name | Description |
-| ---- | ----------- |
-| selector | *Unknown type*<br>Selector function used to pick a sequence from the given sources. |
-| sources | *Unknown type*<br>Dictionary mapping selector values onto resulting sequences. |
-| defaultSource | *Unknown type*<br>Default sequence to return in case there's no corresponding source for the computed selector value. |
-
-
-#### Returns
-
-The source sequence corresponding with the evaluated selector value; otherwise, the default source.
-
-
-### M:System.Linq.EnumerableEx.Catch``1(first, second)
-
-Creates a sequence that returns the elements of the first sequence, switching to the second in case of an error.
-
-| Name | Description |
-| ---- | ----------- |
-| first | *System.Collections.Generic.IEnumerable{``0}*<br>First sequence. |
-| second | *System.Collections.Generic.IEnumerable{``0}*<br>Second sequence, concatenated to the result in case the first sequence completes exceptionally. |
-
-
-#### Returns
-
-The first sequence, followed by the second sequence in case an error is produced.
-
-
-### M:System.Linq.EnumerableEx.Catch``1(sources)
-
-Creates a sequence by concatenating source sequences until a source sequence completes successfully.
-
-| Name | Description |
-| ---- | ----------- |
-| sources | *System.Collections.Generic.IEnumerable{``0}[]*<br>Source sequences. |
-
-
-#### Returns
-
-Sequence that continues to concatenate source sequences while errors occur.
-
-
-### M:System.Linq.EnumerableEx.Catch``1(sources)
-
-Creates a sequence by concatenating source sequences until a source sequence completes successfully.
-
-| Name | Description |
-| ---- | ----------- |
-| sources | *System.Collections.Generic.IEnumerable{System.Collections.Generic.IEnumerable{``0}}*<br>Source sequences. |
-
-
-#### Returns
-
-Sequence that continues to concatenate source sequences while errors occur.
-
-
-### M:System.Linq.EnumerableEx.Catch``2(System.Collections.Generic.IEnumerable{``0},System.Func{``1,System.Collections.Generic.IEnumerable{``0}})
-
-Creates a sequence that corresponds to the source sequence, concatenating it with the sequence resulting from calling an exception handler function in case of an error.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| handler | *Unknown type*<br>Handler to invoke when an exception of the specified type occurs. |
-
-
-#### Returns
-
-Source sequence, concatenated with an exception handler result sequence in case of an error.
-
-
-### M:System.Linq.EnumerableEx.Concat``1(sources)
-
-Concatenates the input sequences.
-
-| Name | Description |
-| ---- | ----------- |
-| sources | *System.Collections.Generic.IEnumerable{``0}[]*<br>Source sequences. |
-
-
-#### Returns
-
-Sequence with the elements of the source sequences concatenated.
-
-
-### M:System.Linq.EnumerableEx.Concat``1(sources)
-
-Concatenates the input sequences.
-
-| Name | Description |
-| ---- | ----------- |
-| sources | *System.Collections.Generic.IEnumerable{System.Collections.Generic.IEnumerable{``0}}*<br>Source sequences. |
-
-
-#### Returns
-
-Sequence with the elements of the source sequences concatenated.
-
-
-### M:System.Linq.EnumerableEx.Create``1(create)
-
-Creates an enumerable sequence based on an asynchronous method that provides a yielder.
-
-| Name | Description |
-| ---- | ----------- |
-| create | *System.Action{System.Linq.IYielder{``0}}*<br>Delegate implementing an asynchronous method that can use the specified yielder to yield return values. |
-
-
-#### Returns
-
-Sequence that will use the asynchronous method to obtain its elements.
-
-
-### M:System.Linq.EnumerableEx.Create``1(getEnumerator)
-
-Creates an enumerable sequence based on an enumerator factory function.
-
-| Name | Description |
-| ---- | ----------- |
-| getEnumerator | *System.Func{System.Collections.Generic.IEnumerator{``0}}*<br>Enumerator factory function. |
-
-
-#### Returns
-
-Sequence that will invoke the enumerator factory upon a call to GetEnumerator.
-
-
-### M:System.Linq.EnumerableEx.Defer``1(enumerableFactory)
-
-Creates an enumerable sequence based on an enumerable factory function.
-
-| Name | Description |
-| ---- | ----------- |
-| enumerableFactory | *System.Func{System.Collections.Generic.IEnumerable{``0}}*<br>Enumerable factory function. |
-
-
-#### Returns
-
-Sequence that will invoke the enumerable factory upon a call to GetEnumerator.
-
-
-### M:System.Linq.EnumerableEx.Distinct``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1})
-
-Returns elements with a distinct key value by using the default equality comparer to compare key values.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| keySelector | *Unknown type*<br>Key selector. |
-
-
-#### Returns
-
-Sequence that contains the elements from the source sequence with distinct key values.
-
-
-### M:System.Linq.EnumerableEx.Distinct``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Collections.Generic.IEqualityComparer{``1})
-
-Returns elements with a distinct key value by using the specified equality comparer to compare key values.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| keySelector | *Unknown type*<br>Key selector. |
-| comparer | *Unknown type*<br>Comparer used to compare key values. |
-
-
-#### Returns
-
-Sequence that contains the elements from the source sequence with distinct key values.
-
-
-### M:System.Linq.EnumerableEx.DistinctUntilChanged``1(source)
-
-Returns consecutive distinct elements by using the default equality comparer to compare values.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-
-
-#### Returns
-
-Sequence without adjacent non-distinct elements.
-
-
-### M:System.Linq.EnumerableEx.DistinctUntilChanged``1(source, comparer)
-
-Returns consecutive distinct elements by using the specified equality comparer to compare values.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| comparer | *System.Collections.Generic.IEqualityComparer{``0}*<br>Comparer used to compare values. |
-
-
-#### Returns
-
-Sequence without adjacent non-distinct elements.
-
-
-### M:System.Linq.EnumerableEx.DistinctUntilChanged``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1})
-
-Returns consecutive distinct elements based on a key value by using the specified equality comparer to compare key values.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| keySelector | *Unknown type*<br>Key selector. |
-
-
-#### Returns
-
-Sequence without adjacent non-distinct elements.
-
-
-### M:System.Linq.EnumerableEx.DistinctUntilChanged``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Collections.Generic.IEqualityComparer{``1})
-
-Returns consecutive distinct elements based on a key value by using the specified equality comparer to compare key values.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| keySelector | *Unknown type*<br>Key selector. |
-| comparer | *System.Collections.Generic.IEqualityComparer{``0}*<br>Comparer used to compare key values. |
-
-
-#### Returns
-
-Sequence without adjacent non-distinct elements.
-
-
-### M:System.Linq.EnumerableEx.Do``1(source, onNext)
-
-Lazily invokes an action for each value in the sequence.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| onNext | *System.Action{``0}*<br>Action to invoke for each element. |
-
-
-#### Returns
-
-Sequence exhibiting the specified side-effects upon enumeration.
-
-
-### M:System.Linq.EnumerableEx.Do``1(source, onNext, onCompleted)
-
-Lazily invokes an action for each value in the sequence, and executes an action for successful termination.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| onNext | *System.Action{``0}*<br>Action to invoke for each element. |
-| onCompleted | *System.Action*<br>Action to invoke on successful termination of the sequence. |
-
-
-#### Returns
-
-Sequence exhibiting the specified side-effects upon enumeration.
-
-
-### M:System.Linq.EnumerableEx.Do``1(source, onNext, onError)
-
-Lazily invokes an action for each value in the sequence, and executes an action upon exceptional termination.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| onNext | *System.Action{``0}*<br>Action to invoke for each element. |
-| onError | *System.Action{System.Exception}*<br>Action to invoke on exceptional termination of the sequence. |
-
-
-#### Returns
-
-Sequence exhibiting the specified side-effects upon enumeration.
-
-
-### M:System.Linq.EnumerableEx.Do``1(source, onNext, onError, onCompleted)
-
-Lazily invokes an action for each value in the sequence, and executes an action upon successful or exceptional termination.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| onNext | *System.Action{``0}*<br>Action to invoke for each element. |
-| onError | *System.Action{System.Exception}*<br>Action to invoke on exceptional termination of the sequence. |
-| onCompleted | *System.Action*<br>Action to invoke on successful termination of the sequence. |
-
-
-#### Returns
-
-Sequence exhibiting the specified side-effects upon enumeration.
-
-
-### M:System.Linq.EnumerableEx.Do``1(source, observer)
-
-Lazily invokes observer methods for each value in the sequence, and upon successful or exceptional termination.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| observer | *System.IObserver{``0}*<br>Observer to invoke notification calls on. |
-
-
-#### Returns
-
-Sequence exhibiting the side-effects of observer method invocation upon enumeration.
-
-
-### M:System.Linq.EnumerableEx.DoWhile``1(source, condition)
-
-Generates an enumerable sequence by repeating a source sequence as long as the given loop postcondition holds.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence to repeat while the condition evaluates true. |
-| condition | *System.Func{System.Boolean}*<br>Loop condition. |
-
-
-#### Returns
-
-Sequence generated by repeating the given sequence until the condition evaluates to false.
-
-
-### M:System.Linq.EnumerableEx.Expand``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Collections.Generic.IEnumerable{``0}})
-
-Expands the sequence by recursively applying a selector function.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| selector | *Unknown type*<br>Selector function to retrieve the next sequence to expand. |
-
-
-#### Returns
-
-Sequence with results from the recursive expansion of the source sequence.
-
-
-### M:System.Linq.EnumerableEx.Finally``1(source, finallyAction)
-
-Creates a sequence whose termination or disposal of an enumerator causes a finally action to be executed.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| finallyAction | *System.Action*<br>Action to run upon termination of the sequence, or when an enumerator is disposed. |
-
-
-#### Returns
-
-Source sequence with guarantees on the invocation of the finally action.
-
-
-### M:System.Linq.EnumerableEx.For``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Collections.Generic.IEnumerable{``1}})
-
-Generates a sequence by enumerating a source sequence, mapping its elements on result sequences, and concatenating those sequences.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| resultSelector | *Unknown type*<br>Result selector to evaluate for each iteration over the source. |
-
-
-#### Returns
-
-Sequence concatenating the inner sequences that result from evaluating the result selector on elements from the source.
-
-
-### M:System.Linq.EnumerableEx.ForEach``1(System.Collections.Generic.IEnumerable{``0},System.Action{``0,System.Int32})
-
-Enumerates the sequence and invokes the given action for each value in the sequence.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| onNext | *System.Action{``0}*<br>Action to invoke for each element. |
-
-### M:System.Linq.EnumerableEx.ForEach``1(source, onNext)
-
-Enumerates the sequence and invokes the given action for each value in the sequence.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| onNext | *System.Action{``0}*<br>Action to invoke for each element. |
-
-### M:System.Linq.EnumerableEx.Generate``2(``0,System.Func{``0,System.Boolean},System.Func{``0,``0},System.Func{``0,``1})
-
-Generates a sequence by mimicking a for loop.
-
-| Name | Description |
-| ---- | ----------- |
-| initialState | *Unknown type*<br>Initial state of the generator loop. |
-| condition | *System.Func{System.Boolean}*<br>Loop condition. |
-| iterate | *Unknown type*<br>State update function to run after every iteration of the generator loop. |
-| resultSelector | *Unknown type*<br>Result selector to compute resulting sequence elements. |
-
-
-#### Returns
-
-Sequence obtained by running the generator loop, yielding computed elements.
-
-
-### M:System.Linq.EnumerableEx.Hide``1(source)
-
-Hides the enumerable sequence object identity.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-
-
-#### Returns
-
-Enumerable sequence with the same behavior as the original, but hiding the source object identity.
-
-
-#### Remarks
-
-AsEnumerable doesn't hide the object identity, and simply acts as a cast to the IEnumerable<TSource> interface.
-
-
-### M:System.Linq.EnumerableEx.If``1(condition, thenSource)
-
-Returns an enumerable sequence if the evaluation result of the given condition is true, otherwise returns an empty sequence.
-
-| Name | Description |
-| ---- | ----------- |
-| condition | *System.Func{System.Boolean}*<br>Condition to evaluate. |
-| thenSource | *System.Collections.Generic.IEnumerable{``0}*<br>Sequence to return in case the condition evaluates true. |
-
-
-#### Returns
-
-The given input sequence if the condition evaluates true; otherwise, an empty sequence.
-
-
-### M:System.Linq.EnumerableEx.If``1(condition, thenSource, elseSource)
-
-Returns an enumerable sequence based on the evaluation result of the given condition.
-
-| Name | Description |
-| ---- | ----------- |
-| condition | *System.Func{System.Boolean}*<br>Condition to evaluate. |
-| thenSource | *System.Collections.Generic.IEnumerable{``0}*<br>Sequence to return in case the condition evaluates true. |
-| elseSource | *System.Collections.Generic.IEnumerable{``0}*<br>Sequence to return in case the condition evaluates false. |
-
-
-#### Returns
-
-Either of the two input sequences based on the result of evaluating the condition.
-
-
-### M:System.Linq.EnumerableEx.IgnoreElements``1(source)
-
-Ignores all elements in the source sequence.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-
-
-#### Returns
-
-Source sequence without its elements.
-
-
-### M:System.Linq.EnumerableEx.IsEmpty``1(source)
-
-Determines whether an enumerable sequence is empty.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-
-
-#### Returns
-
-true if the sequence is empty; false otherwise.
-
-
-### M:System.Linq.EnumerableEx.Max``1(source, comparer)
-
-Returns the maximum value in the enumerable sequence by using the specified comparer to compare values.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| comparer | *System.Collections.Generic.IComparer{``0}*<br>Comparer used to determine the maximum value. |
-
-
-#### Returns
-
-Maximum value in the sequence.
-
-
-### M:System.Linq.EnumerableEx.MaxBy``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1})
-
-Returns the elements with the maximum key value by using the default comparer to compare key values.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| keySelector | *Unknown type*<br>Key selector used to extract the key for each element in the sequence. |
-
-
-#### Returns
-
-List with the elements that share the same maximum key value.
-
-
-### M:System.Linq.EnumerableEx.MaxBy``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Collections.Generic.IComparer{``1})
-
-Returns the elements with the minimum key value by using the specified comparer to compare key values.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| keySelector | *Unknown type*<br>Key selector used to extract the key for each element in the sequence. |
-| comparer | *System.Collections.Generic.IComparer{``0}*<br>Comparer used to determine the maximum key value. |
-
-
-#### Returns
-
-List with the elements that share the same maximum key value.
-
-
-### M:System.Linq.EnumerableEx.Memoize``1(source)
-
-Creates a buffer with a view over the source sequence, causing each enumerator to obtain access to all of the sequence's elements without causing multiple enumerations over the source.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-
-
-#### Returns
-
-Buffer enabling each enumerator to retrieve all elements from the shared source sequence, without duplicating source enumeration side-effects.
-
-
-### M:System.Linq.EnumerableEx.Memoize``1(source, readerCount)
-
-Creates a buffer with a view over the source sequence, causing a specified number of enumerators to obtain access to all of the sequence's elements without causing multiple enumerations over the source.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| readerCount | *System.Int32*<br>Number of enumerators that can access the underlying buffer. Once every enumerator has obtained an element from the buffer, the element is removed from the buffer. |
-
-
-#### Returns
-
-Buffer enabling a specified number of enumerators to retrieve all elements from the shared source sequence, without duplicating source enumeration side-effects.
-
-
-### M:System.Linq.EnumerableEx.Memoize``2(System.Collections.Generic.IEnumerable{``0},System.Func{System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``1}})
-
-Memoizes the source sequence within a selector function where each enumerator can get access to all of the sequence's elements without causing multiple enumerations over the source.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| selector | *Unknown type*<br>Selector function with memoized access to the source sequence for each enumerator. |
-
-
-#### Returns
-
-Sequence resulting from applying the selector function to the memoized view over the source sequence.
-
-
-### M:System.Linq.EnumerableEx.Memoize``2(System.Collections.Generic.IEnumerable{``0},System.Int32,System.Func{System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``1}})
-
-Memoizes the source sequence within a selector function where a specified number of enumerators can get access to all of the sequence's elements without causing multiple enumerations over the source.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| readerCount | *System.Int32*<br>Number of enumerators that can access the underlying buffer. Once every enumerator has obtained an element from the buffer, the element is removed from the buffer. |
-| selector | *Unknown type*<br>Selector function with memoized access to the source sequence for a specified number of enumerators. |
-
-
-#### Returns
-
-Sequence resulting from applying the selector function to the memoized view over the source sequence.
-
-
-### M:System.Linq.EnumerableEx.Min``1(source, comparer)
-
-Returns the minimum value in the enumerable sequence by using the specified comparer to compare values.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| comparer | *System.Collections.Generic.IComparer{``0}*<br>Comparer used to determine the minimum value. |
-
-
-#### Returns
-
-Minimum value in the sequence.
-
-
-### M:System.Linq.EnumerableEx.MinBy``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1})
-
-Returns the elements with the minimum key value by using the default comparer to compare key values.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| keySelector | *Unknown type*<br>Key selector used to extract the key for each element in the sequence. |
-
-
-#### Returns
-
-List with the elements that share the same minimum key value.
-
-
-### M:System.Linq.EnumerableEx.MinBy``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Collections.Generic.IComparer{``1})
-
-Returns the elements with the minimum key value by using the specified comparer to compare key values.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| keySelector | *Unknown type*<br>Key selector used to extract the key for each element in the sequence. |
-| comparer | *System.Collections.Generic.IComparer{``0}*<br>Comparer used to determine the minimum key value. |
-
-
-#### Returns
-
-List with the elements that share the same minimum key value.
-
-
-### M:System.Linq.EnumerableEx.OnErrorResumeNext``1(first, second)
-
-Creates a sequence that concatenates both given sequences, regardless of whether an error occurs.
-
-| Name | Description |
-| ---- | ----------- |
-| first | *System.Collections.Generic.IEnumerable{``0}*<br>First sequence. |
-| second | *System.Collections.Generic.IEnumerable{``0}*<br>Second sequence. |
-
-
-#### Returns
-
-Sequence concatenating the elements of both sequences, ignoring errors.
-
-
-### M:System.Linq.EnumerableEx.OnErrorResumeNext``1(sources)
-
-Creates a sequence that concatenates the given sequences, regardless of whether an error occurs in any of the sequences.
-
-| Name | Description |
-| ---- | ----------- |
-| sources | *System.Collections.Generic.IEnumerable{``0}[]*<br>Source sequences. |
-
-
-#### Returns
-
-Sequence concatenating the elements of the given sequences, ignoring errors.
-
-
-### M:System.Linq.EnumerableEx.OnErrorResumeNext``1(sources)
-
-Creates a sequence that concatenates the given sequences, regardless of whether an error occurs in any of the sequences.
-
-| Name | Description |
-| ---- | ----------- |
-| sources | *System.Collections.Generic.IEnumerable{System.Collections.Generic.IEnumerable{``0}}*<br>Source sequences. |
-
-
-#### Returns
-
-Sequence concatenating the elements of the given sequences, ignoring errors.
-
-
-### M:System.Linq.EnumerableEx.Publish``1(source)
-
-Creates a buffer with a view over the source sequence, causing each enumerator to obtain access to the remainder of the sequence from the current index in the buffer.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-
-
-#### Returns
-
-Buffer enabling each enumerator to retrieve elements from the shared source sequence, starting from the index at the point of obtaining the enumerator.
-
-
-### M:System.Linq.EnumerableEx.Publish``2(System.Collections.Generic.IEnumerable{``0},System.Func{System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``1}})
-
-Publishes the source sequence within a selector function where each enumerator can obtain a view over a tail of the source sequence.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| selector | *Unknown type*<br>Selector function with published access to the source sequence for each enumerator. |
-
-
-#### Returns
-
-Sequence resulting from applying the selector function to the published view over the source sequence.
-
-
-### M:System.Linq.EnumerableEx.Repeat``1(value)
-
-Generates a sequence by repeating the given value infinitely.
-
-| Name | Description |
-| ---- | ----------- |
-| value | *``0*<br>Value to repreat in the resulting sequence. |
-
-
-#### Returns
-
-Sequence repeating the given value infinitely.
-
-
-### M:System.Linq.EnumerableEx.Repeat``1(element, count)
-
-Generates a sequence that contains one repeated value.
-
-| Name | Description |
-| ---- | ----------- |
-| element | *``0*<br>The value to be repeated. |
-| count | *System.Int32*<br>The number of times to repeat the value in the generated sequence. |
-
-
-#### Returns
-
-Sequence that contains a repeated value.
-
-
-### M:System.Linq.EnumerableEx.Repeat``1(source)
-
-Repeats and concatenates the source sequence infinitely.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-
-
-#### Returns
-
-Sequence obtained by concatenating the source sequence to itself infinitely.
-
-
-### M:System.Linq.EnumerableEx.Repeat``1(source, count)
-
-Repeats and concatenates the source sequence the given number of times.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| count | *System.Int32*<br>Number of times to repeat the source sequence. |
-
-
-#### Returns
-
-Sequence obtained by concatenating the source sequence to itself the specified number of times.
-
-
-### M:System.Linq.EnumerableEx.Retry``1(source)
-
-Creates a sequence that retries enumerating the source sequence as long as an error occurs.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-
-
-#### Returns
-
-Sequence concatenating the results of the source sequence as long as an error occurs.
-
-
-### M:System.Linq.EnumerableEx.Retry``1(source, retryCount)
-
-Creates a sequence that retries enumerating the source sequence as long as an error occurs, with the specified maximum number of retries.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| retryCount | *System.Int32*<br>Maximum number of retries. |
-
-
-#### Returns
-
-Sequence concatenating the results of the source sequence as long as an error occurs.
-
-
-### M:System.Linq.EnumerableEx.Return``1(value)
-
-Returns a sequence with a single element.
-
-| Name | Description |
-| ---- | ----------- |
-| value | *``0*<br>Single element of the resulting sequence. |
-
-
-#### Returns
-
-Sequence with a single element.
-
-
-### M:System.Linq.EnumerableEx.Scan``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``0,``0})
-
-Generates a sequence of accumulated values by scanning the source sequence and applying an accumulator function.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| accumulator | *Unknown type*<br>Accumulation function to apply to the current accumulation value and each element of the sequence. |
-
-
-#### Returns
-
-Sequence with all intermediate accumulation values resulting from scanning the sequence.
-
-
-### M:System.Linq.EnumerableEx.Scan``2(System.Collections.Generic.IEnumerable{``0},``1,System.Func{``1,``0,``1})
-
-Generates a sequence of accumulated values by scanning the source sequence and applying an accumulator function.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| seed | *Unknown type*<br>Accumulator seed value. |
-| accumulator | *Unknown type*<br>Accumulation function to apply to the current accumulation value and each element of the sequence. |
-
-
-#### Returns
-
-Sequence with all intermediate accumulation values resulting from scanning the sequence.
-
-
-### M:System.Linq.EnumerableEx.SelectMany``2(source, other)
-
-Projects each element of a sequence to an given sequence and flattens the resulting sequences into one sequence.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>A sequence of values to project. |
-| other | *System.Collections.Generic.IEnumerable{``1}*<br>Inner sequence each source sequenec element is projected onto. |
-
-
-#### Returns
-
-Sequence flattening the sequences that result from projecting elements in the source sequence.
-
-
-### M:System.Linq.EnumerableEx.Share``1(source)
-
-Creates a buffer with a shared view over the source sequence, causing each enumerator to fetch the next element from the source sequence.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-
-
-#### Returns
-
-Buffer enabling each enumerator to retrieve elements from the shared source sequence.
-
-
-### M:System.Linq.EnumerableEx.Share``2(System.Collections.Generic.IEnumerable{``0},System.Func{System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``1}})
-
-Shares the source sequence within a selector function where each enumerator can fetch the next element from the source sequence.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| selector | *Unknown type*<br>Selector function with shared access to the source sequence for each enumerator. |
-
-
-#### Returns
-
-Sequence resulting from applying the selector function to the shared view over the source sequence.
-
-
-### M:System.Linq.EnumerableEx.SkipLast``1(source, count)
-
-Bypasses a specified number of contiguous elements from the end of the sequence and returns the remaining elements.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| count | *System.Int32*<br>The number of elements to skip from the end of the sequence before returning the remaining elements. |
-
-
-#### Returns
-
-Sequence bypassing the specified number of elements counting from the end of the source sequence.
-
-
-### M:System.Linq.EnumerableEx.StartWith``1(source, values)
-
-Returns the source sequence prefixed with the specified value.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| values | *``0[]*<br>Values to prefix the sequence with. |
-
-
-#### Returns
-
-Sequence starting with the specified prefix value, followed by the source sequence.
-
-
-### M:System.Linq.EnumerableEx.TakeLast``1(source, count)
-
-Returns a specified number of contiguous elements from the end of the sequence.
-
-| Name | Description |
-| ---- | ----------- |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Source sequence. |
-| count | *System.Int32*<br>The number of elements to take from the end of the sequence. |
-
-
-#### Returns
-
-Sequence with the specified number of elements counting from the end of the source sequence.
-
-
-### M:System.Linq.EnumerableEx.Throw``1(exception)
-
-Returns a sequence that throws an exception upon enumeration.
-
-| Name | Description |
-| ---- | ----------- |
-| exception | *System.Exception*<br>Exception to throw upon enumerating the resulting sequence. |
-
-
-#### Returns
-
-Sequence that throws the specified exception upon enumeration.
-
-
-### M:System.Linq.EnumerableEx.Using``2(System.Func{``1},System.Func{``1,System.Collections.Generic.IEnumerable{``0}})
-
-Generates a sequence that's dependent on a resource object whose lifetime is determined by the sequence usage duration.
-
-| Name | Description |
-| ---- | ----------- |
-| resourceFactory | *Unknown type*<br>Resource factory function. |
-| enumerableFactory | *System.Func{System.Collections.Generic.IEnumerable{``0}}*<br>Enumerable factory function, having access to the obtained resource. |
-
-
-#### Returns
-
-Sequence whose use controls the lifetime of the associated obtained resource.
-
-
-### M:System.Linq.EnumerableEx.While``1(condition, source)
-
+####While``1(System.Func{System.Boolean},System.Collections.Generic.IEnumerable{``0})
 Generates an enumerable sequence by repeating a source sequence as long as the given loop condition holds.
+> #####Parameters
+> **condition:** Loop condition.
 
-| Name | Description |
-| ---- | ----------- |
-| condition | *System.Func{System.Boolean}*<br>Loop condition. |
-| source | *System.Collections.Generic.IEnumerable{``0}*<br>Sequence to repeat while the condition evaluates true. |
+> **source:** Sequence to repeat while the condition evaluates true.
+
+> #####Return value
+> Sequence generated by repeating the given sequence while the condition evaluates to true.
+
+####If``1(System.Func{System.Boolean},System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``0})
+Returns an enumerable sequence based on the evaluation result of the given condition.
+> #####Parameters
+> **condition:** Condition to evaluate.
+
+> **thenSource:** Sequence to return in case the condition evaluates true.
+
+> **elseSource:** Sequence to return in case the condition evaluates false.
+
+> #####Return value
+> Either of the two input sequences based on the result of evaluating the condition.
+
+####If``1(System.Func{System.Boolean},System.Collections.Generic.IEnumerable{``0})
+Returns an enumerable sequence if the evaluation result of the given condition is true, otherwise returns an empty sequence.
+> #####Parameters
+> **condition:** Condition to evaluate.
+
+> **thenSource:** Sequence to return in case the condition evaluates true.
+
+> #####Return value
+> The given input sequence if the condition evaluates true; otherwise, an empty sequence.
+
+####DoWhile``1(System.Collections.Generic.IEnumerable{``0},System.Func{System.Boolean})
+Generates an enumerable sequence by repeating a source sequence as long as the given loop postcondition holds.
+> #####Parameters
+> **source:** Source sequence to repeat while the condition evaluates true.
+
+> **condition:** Loop condition.
+
+> #####Return value
+> Sequence generated by repeating the given sequence until the condition evaluates to false.
+
+####Case``2(System.Func{``0},System.Collections.Generic.IDictionary{``0,System.Collections.Generic.IEnumerable{``1}})
+Returns a sequence from a dictionary based on the result of evaluating a selector function.
+> #####Parameters
+> **selector:** Selector function used to pick a sequence from the given sources.
+
+> **sources:** Dictionary mapping selector values onto resulting sequences.
+
+> #####Return value
+> The source sequence corresponding with the evaluated selector value; otherwise, an empty sequence.
+
+####Case``2(System.Func{``0},System.Collections.Generic.IDictionary{``0,System.Collections.Generic.IEnumerable{``1}},System.Collections.Generic.IEnumerable{``1})
+Returns a sequence from a dictionary based on the result of evaluating a selector function, also specifying a default sequence.
+> #####Parameters
+> **selector:** Selector function used to pick a sequence from the given sources.
+
+> **sources:** Dictionary mapping selector values onto resulting sequences.
+
+> **defaultSource:** Default sequence to return in case there's no corresponding source for the computed selector value.
+
+> #####Return value
+> The source sequence corresponding with the evaluated selector value; otherwise, the default source.
+
+####For``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Collections.Generic.IEnumerable{``1}})
+Generates a sequence by enumerating a source sequence, mapping its elements on result sequences, and concatenating those sequences.
+> #####Parameters
+> **source:** Source sequence.
+
+> **resultSelector:** Result selector to evaluate for each iteration over the source.
+
+> #####Return value
+> Sequence concatenating the inner sequences that result from evaluating the result selector on elements from the source.
+
+####Concat``1(System.Collections.Generic.IEnumerable{System.Collections.Generic.IEnumerable{``0}})
+Concatenates the input sequences.
+> #####Parameters
+> **sources:** Source sequences.
+
+> #####Return value
+> Sequence with the elements of the source sequences concatenated.
+
+####Concat``1(System.Collections.Generic.IEnumerable{``0}[])
+Concatenates the input sequences.
+> #####Parameters
+> **sources:** Source sequences.
+
+> #####Return value
+> Sequence with the elements of the source sequences concatenated.
+
+####SelectMany``2(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``1})
+Projects each element of a sequence to an given sequence and flattens the resulting sequences into one sequence.
+> #####Parameters
+> **source:** A sequence of values to project.
+
+> **other:** Inner sequence each source sequenec element is projected onto.
+
+> #####Return value
+> Sequence flattening the sequences that result from projecting elements in the source sequence.
+
+####Hide``1(System.Collections.Generic.IEnumerable{``0})
+AsEnumerable doesn't hide the object identity, and simply acts as a cast to the IEnumerable<TSource> interface.
+Hides the enumerable sequence object identity.
+> #####Parameters
+> **source:** Source sequence.
+
+> #####Return value
+> Enumerable sequence with the same behavior as the original, but hiding the source object identity.
+
+####ForEach``1(System.Collections.Generic.IEnumerable{``0},System.Action{``0})
+Enumerates the sequence and invokes the given action for each value in the sequence.
+> #####Parameters
+> **source:** Source sequence.
+
+> **onNext:** Action to invoke for each element.
 
 
-#### Returns
+####ForEach``1(System.Collections.Generic.IEnumerable{``0},System.Action{``0,System.Int32})
+Enumerates the sequence and invokes the given action for each value in the sequence.
+> #####Parameters
+> **source:** Source sequence.
 
-Sequence generated by repeating the given sequence while the condition evaluates to true.
+> **onNext:** Action to invoke for each element.
 
 
-## T:System.Linq.IBuffer`1
+####Do``1(System.Collections.Generic.IEnumerable{``0},System.Action{``0})
+Lazily invokes an action for each value in the sequence.
+> #####Parameters
+> **source:** Source sequence.
 
+> **onNext:** Action to invoke for each element.
+
+> #####Return value
+> Sequence exhibiting the specified side-effects upon enumeration.
+
+####Do``1(System.Collections.Generic.IEnumerable{``0},System.Action{``0},System.Action)
+Lazily invokes an action for each value in the sequence, and executes an action for successful termination.
+> #####Parameters
+> **source:** Source sequence.
+
+> **onNext:** Action to invoke for each element.
+
+> **onCompleted:** Action to invoke on successful termination of the sequence.
+
+> #####Return value
+> Sequence exhibiting the specified side-effects upon enumeration.
+
+####Do``1(System.Collections.Generic.IEnumerable{``0},System.Action{``0},System.Action{System.Exception})
+Lazily invokes an action for each value in the sequence, and executes an action upon exceptional termination.
+> #####Parameters
+> **source:** Source sequence.
+
+> **onNext:** Action to invoke for each element.
+
+> **onError:** Action to invoke on exceptional termination of the sequence.
+
+> #####Return value
+> Sequence exhibiting the specified side-effects upon enumeration.
+
+####Do``1(System.Collections.Generic.IEnumerable{``0},System.Action{``0},System.Action{System.Exception},System.Action)
+Lazily invokes an action for each value in the sequence, and executes an action upon successful or exceptional termination.
+> #####Parameters
+> **source:** Source sequence.
+
+> **onNext:** Action to invoke for each element.
+
+> **onError:** Action to invoke on exceptional termination of the sequence.
+
+> **onCompleted:** Action to invoke on successful termination of the sequence.
+
+> #####Return value
+> Sequence exhibiting the specified side-effects upon enumeration.
+
+####Do``1(System.Collections.Generic.IEnumerable{``0},System.IObserver{``0})
+Lazily invokes observer methods for each value in the sequence, and upon successful or exceptional termination.
+> #####Parameters
+> **source:** Source sequence.
+
+> **observer:** Observer to invoke notification calls on.
+
+> #####Return value
+> Sequence exhibiting the side-effects of observer method invocation upon enumeration.
+
+####Buffer``1(System.Collections.Generic.IEnumerable{``0},System.Int32)
+Generates a sequence of non-overlapping adjacent buffers over the source sequence.
+> #####Parameters
+> **source:** Source sequence.
+
+> **count:** Number of elements for allocated buffers.
+
+> #####Return value
+> Sequence of buffers containing source sequence elements.
+
+####Buffer``1(System.Collections.Generic.IEnumerable{``0},System.Int32,System.Int32)
+Generates a sequence of buffers over the source sequence, with specified length and possible overlap.
+> #####Parameters
+> **source:** Source sequence.
+
+> **count:** Number of elements for allocated buffers.
+
+> **skip:** Number of elements to skip between the start of consecutive buffers.
+
+> #####Return value
+> Sequence of buffers containing source sequence elements.
+
+####IgnoreElements``1(System.Collections.Generic.IEnumerable{``0})
+Ignores all elements in the source sequence.
+> #####Parameters
+> **source:** Source sequence.
+
+> #####Return value
+> Source sequence without its elements.
+
+####Distinct``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1})
+Returns elements with a distinct key value by using the default equality comparer to compare key values.
+> #####Parameters
+> **source:** Source sequence.
+
+> **keySelector:** Key selector.
+
+> #####Return value
+> Sequence that contains the elements from the source sequence with distinct key values.
+
+####Distinct``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Collections.Generic.IEqualityComparer{``1})
+Returns elements with a distinct key value by using the specified equality comparer to compare key values.
+> #####Parameters
+> **source:** Source sequence.
+
+> **keySelector:** Key selector.
+
+> **comparer:** Comparer used to compare key values.
+
+> #####Return value
+> Sequence that contains the elements from the source sequence with distinct key values.
+
+####DistinctUntilChanged``1(System.Collections.Generic.IEnumerable{``0})
+Returns consecutive distinct elements by using the default equality comparer to compare values.
+> #####Parameters
+> **source:** Source sequence.
+
+> #####Return value
+> Sequence without adjacent non-distinct elements.
+
+####DistinctUntilChanged``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEqualityComparer{``0})
+Returns consecutive distinct elements by using the specified equality comparer to compare values.
+> #####Parameters
+> **source:** Source sequence.
+
+> **comparer:** Comparer used to compare values.
+
+> #####Return value
+> Sequence without adjacent non-distinct elements.
+
+####DistinctUntilChanged``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1})
+Returns consecutive distinct elements based on a key value by using the specified equality comparer to compare key values.
+> #####Parameters
+> **source:** Source sequence.
+
+> **keySelector:** Key selector.
+
+> #####Return value
+> Sequence without adjacent non-distinct elements.
+
+####DistinctUntilChanged``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Collections.Generic.IEqualityComparer{``1})
+Returns consecutive distinct elements based on a key value by using the specified equality comparer to compare key values.
+> #####Parameters
+> **source:** Source sequence.
+
+> **keySelector:** Key selector.
+
+> **comparer:** Comparer used to compare key values.
+
+> #####Return value
+> Sequence without adjacent non-distinct elements.
+
+####Expand``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Collections.Generic.IEnumerable{``0}})
+Expands the sequence by recursively applying a selector function.
+> #####Parameters
+> **source:** Source sequence.
+
+> **selector:** Selector function to retrieve the next sequence to expand.
+
+> #####Return value
+> Sequence with results from the recursive expansion of the source sequence.
+
+####StartWith``1(System.Collections.Generic.IEnumerable{``0},``0[])
+Returns the source sequence prefixed with the specified value.
+> #####Parameters
+> **source:** Source sequence.
+
+> **values:** Values to prefix the sequence with.
+
+> #####Return value
+> Sequence starting with the specified prefix value, followed by the source sequence.
+
+####Scan``2(System.Collections.Generic.IEnumerable{``0},``1,System.Func{``1,``0,``1})
+Generates a sequence of accumulated values by scanning the source sequence and applying an accumulator function.
+> #####Parameters
+> **source:** Source sequence.
+
+> **seed:** Accumulator seed value.
+
+> **accumulator:** Accumulation function to apply to the current accumulation value and each element of the sequence.
+
+> #####Return value
+> Sequence with all intermediate accumulation values resulting from scanning the sequence.
+
+####Scan``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``0,``0})
+Generates a sequence of accumulated values by scanning the source sequence and applying an accumulator function.
+> #####Parameters
+> **source:** Source sequence.
+
+> **accumulator:** Accumulation function to apply to the current accumulation value and each element of the sequence.
+
+> #####Return value
+> Sequence with all intermediate accumulation values resulting from scanning the sequence.
+
+####TakeLast``1(System.Collections.Generic.IEnumerable{``0},System.Int32)
+Returns a specified number of contiguous elements from the end of the sequence.
+> #####Parameters
+> **source:** Source sequence.
+
+> **count:** The number of elements to take from the end of the sequence.
+
+> #####Return value
+> Sequence with the specified number of elements counting from the end of the source sequence.
+
+####SkipLast``1(System.Collections.Generic.IEnumerable{``0},System.Int32)
+Bypasses a specified number of contiguous elements from the end of the sequence and returns the remaining elements.
+> #####Parameters
+> **source:** Source sequence.
+
+> **count:** The number of elements to skip from the end of the sequence before returning the remaining elements.
+
+> #####Return value
+> Sequence bypassing the specified number of elements counting from the end of the source sequence.
+
+####Repeat``1(System.Collections.Generic.IEnumerable{``0})
+Repeats and concatenates the source sequence infinitely.
+> #####Parameters
+> **source:** Source sequence.
+
+> #####Return value
+> Sequence obtained by concatenating the source sequence to itself infinitely.
+
+####Repeat``1(System.Collections.Generic.IEnumerable{``0},System.Int32)
+Repeats and concatenates the source sequence the given number of times.
+> #####Parameters
+> **source:** Source sequence.
+
+> **count:** Number of times to repeat the source sequence.
+
+> #####Return value
+> Sequence obtained by concatenating the source sequence to itself the specified number of times.
+
+####Catch``2(System.Collections.Generic.IEnumerable{``0},System.Func{``1,System.Collections.Generic.IEnumerable{``0}})
+Creates a sequence that corresponds to the source sequence, concatenating it with the sequence resulting from calling an exception handler function in case of an error.
+> #####Parameters
+> **source:** Source sequence.
+
+> **handler:** Handler to invoke when an exception of the specified type occurs.
+
+> #####Return value
+> Source sequence, concatenated with an exception handler result sequence in case of an error.
+
+####Catch``1(System.Collections.Generic.IEnumerable{System.Collections.Generic.IEnumerable{``0}})
+Creates a sequence by concatenating source sequences until a source sequence completes successfully.
+> #####Parameters
+> **sources:** Source sequences.
+
+> #####Return value
+> Sequence that continues to concatenate source sequences while errors occur.
+
+####Catch``1(System.Collections.Generic.IEnumerable{``0}[])
+Creates a sequence by concatenating source sequences until a source sequence completes successfully.
+> #####Parameters
+> **sources:** Source sequences.
+
+> #####Return value
+> Sequence that continues to concatenate source sequences while errors occur.
+
+####Catch``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``0})
+Creates a sequence that returns the elements of the first sequence, switching to the second in case of an error.
+> #####Parameters
+> **first:** First sequence.
+
+> **second:** Second sequence, concatenated to the result in case the first sequence completes exceptionally.
+
+> #####Return value
+> The first sequence, followed by the second sequence in case an error is produced.
+
+####Finally``1(System.Collections.Generic.IEnumerable{``0},System.Action)
+Creates a sequence whose termination or disposal of an enumerator causes a finally action to be executed.
+> #####Parameters
+> **source:** Source sequence.
+
+> **finallyAction:** Action to run upon termination of the sequence, or when an enumerator is disposed.
+
+> #####Return value
+> Source sequence with guarantees on the invocation of the finally action.
+
+####OnErrorResumeNext``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``0})
+Creates a sequence that concatenates both given sequences, regardless of whether an error occurs.
+> #####Parameters
+> **first:** First sequence.
+
+> **second:** Second sequence.
+
+> #####Return value
+> Sequence concatenating the elements of both sequences, ignoring errors.
+
+####OnErrorResumeNext``1(System.Collections.Generic.IEnumerable{``0}[])
+Creates a sequence that concatenates the given sequences, regardless of whether an error occurs in any of the sequences.
+> #####Parameters
+> **sources:** Source sequences.
+
+> #####Return value
+> Sequence concatenating the elements of the given sequences, ignoring errors.
+
+####OnErrorResumeNext``1(System.Collections.Generic.IEnumerable{System.Collections.Generic.IEnumerable{``0}})
+Creates a sequence that concatenates the given sequences, regardless of whether an error occurs in any of the sequences.
+> #####Parameters
+> **sources:** Source sequences.
+
+> #####Return value
+> Sequence concatenating the elements of the given sequences, ignoring errors.
+
+####Retry``1(System.Collections.Generic.IEnumerable{``0})
+Creates a sequence that retries enumerating the source sequence as long as an error occurs.
+> #####Parameters
+> **source:** Source sequence.
+
+> #####Return value
+> Sequence concatenating the results of the source sequence as long as an error occurs.
+
+####Retry``1(System.Collections.Generic.IEnumerable{``0},System.Int32)
+Creates a sequence that retries enumerating the source sequence as long as an error occurs, with the specified maximum number of retries.
+> #####Parameters
+> **source:** Source sequence.
+
+> **retryCount:** Maximum number of retries.
+
+> #####Return value
+> Sequence concatenating the results of the source sequence as long as an error occurs.
+
+####Create``1(System.Func{System.Collections.Generic.IEnumerator{``0}})
+Creates an enumerable sequence based on an enumerator factory function.
+> #####Parameters
+> **getEnumerator:** Enumerator factory function.
+
+> #####Return value
+> Sequence that will invoke the enumerator factory upon a call to GetEnumerator.
+
+####Create``1(System.Action{System.Linq.IYielder{``0}})
+Creates an enumerable sequence based on an asynchronous method that provides a yielder.
+> #####Parameters
+> **create:** Delegate implementing an asynchronous method that can use the specified yielder to yield return values.
+
+> #####Return value
+> Sequence that will use the asynchronous method to obtain its elements.
+
+####Return``1(``0)
+Returns a sequence with a single element.
+> #####Parameters
+> **value:** Single element of the resulting sequence.
+
+> #####Return value
+> Sequence with a single element.
+
+####Throw``1(System.Exception)
+Returns a sequence that throws an exception upon enumeration.
+> #####Parameters
+> **exception:** Exception to throw upon enumerating the resulting sequence.
+
+> #####Return value
+> Sequence that throws the specified exception upon enumeration.
+
+####Defer``1(System.Func{System.Collections.Generic.IEnumerable{``0}})
+Creates an enumerable sequence based on an enumerable factory function.
+> #####Parameters
+> **enumerableFactory:** Enumerable factory function.
+
+> #####Return value
+> Sequence that will invoke the enumerable factory upon a call to GetEnumerator.
+
+####Generate``2(``0,System.Func{``0,System.Boolean},System.Func{``0,``0},System.Func{``0,``1})
+Generates a sequence by mimicking a for loop.
+> #####Parameters
+> **initialState:** Initial state of the generator loop.
+
+> **condition:** Loop condition.
+
+> **iterate:** State update function to run after every iteration of the generator loop.
+
+> **resultSelector:** Result selector to compute resulting sequence elements.
+
+> #####Return value
+> Sequence obtained by running the generator loop, yielding computed elements.
+
+####Using``2(System.Func{``1},System.Func{``1,System.Collections.Generic.IEnumerable{``0}})
+Generates a sequence that's dependent on a resource object whose lifetime is determined by the sequence usage duration.
+> #####Parameters
+> **resourceFactory:** Resource factory function.
+
+> **enumerableFactory:** Enumerable factory function, having access to the obtained resource.
+
+> #####Return value
+> Sequence whose use controls the lifetime of the associated obtained resource.
+
+####Repeat``1(``0)
+Generates a sequence by repeating the given value infinitely.
+> #####Parameters
+> **value:** Value to repreat in the resulting sequence.
+
+> #####Return value
+> Sequence repeating the given value infinitely.
+
+####Repeat``1(``0,System.Int32)
+Generates a sequence that contains one repeated value.
+> #####Parameters
+> **element:** The value to be repeated.
+
+> **count:** The number of times to repeat the value in the generated sequence.
+
+> #####Return value
+> Sequence that contains a repeated value.
+
+####Share``1(System.Collections.Generic.IEnumerable{``0})
+Creates a buffer with a shared view over the source sequence, causing each enumerator to fetch the next element from the source sequence.
+> #####Parameters
+> **source:** Source sequence.
+
+> #####Return value
+> Buffer enabling each enumerator to retrieve elements from the shared source sequence.
+> #####Example
+> 
+            var rng = Enumerable.Range(0, 10).Share();
+            
+            var e1 = rng.GetEnumerator();    // Both e1 and e2 will consume elements from
+            var e2 = rng.GetEnumerator();    // the source sequence.
+            
+            Assert.IsTrue(e1.MoveNext());
+            Assert.AreEqual(0, e1.Current);
+            
+            Assert.IsTrue(e1.MoveNext());
+            Assert.AreEqual(1, e1.Current);
+            
+            Assert.IsTrue(e2.MoveNext());    // e2 "steals" element 2
+            Assert.AreEqual(2, e2.Current);
+            
+            Assert.IsTrue(e1.MoveNext());    // e1 can't see element 2
+            Assert.AreEqual(3, e1.Current);
+            
+
+####Share``2(System.Collections.Generic.IEnumerable{``0},System.Func{System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``1}})
+Shares the source sequence within a selector function where each enumerator can fetch the next element from the source sequence.
+> #####Parameters
+> **source:** Source sequence.
+
+> **selector:** Selector function with shared access to the source sequence for each enumerator.
+
+> #####Return value
+> Sequence resulting from applying the selector function to the shared view over the source sequence.
+
+####Publish``1(System.Collections.Generic.IEnumerable{``0})
+Creates a buffer with a view over the source sequence, causing each enumerator to obtain access to the remainder of the sequence from the current index in the buffer.
+> #####Parameters
+> **source:** Source sequence.
+
+> #####Return value
+> Buffer enabling each enumerator to retrieve elements from the shared source sequence, starting from the index at the point of obtaining the enumerator.
+> #####Example
+> 
+            var rng = Enumerable.Range(0, 10).Publish();
+            
+            var e1 = rng.GetEnumerator();    // e1 has a view on the source starting from element 0
+            
+            Assert.IsTrue(e1.MoveNext());
+            Assert.AreEqual(0, e1.Current);
+            
+            Assert.IsTrue(e1.MoveNext());
+            Assert.AreEqual(1, e1.Current);
+            
+            var e2 = rng.GetEnumerator();
+            
+            Assert.IsTrue(e2.MoveNext());    // e2 has a view on the source starting from element 2
+            Assert.AreEqual(2, e2.Current);
+            
+            Assert.IsTrue(e1.MoveNext());    // e1 continues to enumerate over its view
+            Assert.AreEqual(2, e1.Current);
+            
+
+####Publish``2(System.Collections.Generic.IEnumerable{``0},System.Func{System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``1}})
+Publishes the source sequence within a selector function where each enumerator can obtain a view over a tail of the source sequence.
+> #####Parameters
+> **source:** Source sequence.
+
+> **selector:** Selector function with published access to the source sequence for each enumerator.
+
+> #####Return value
+> Sequence resulting from applying the selector function to the published view over the source sequence.
+
+####Memoize``1(System.Collections.Generic.IEnumerable{``0})
+Creates a buffer with a view over the source sequence, causing each enumerator to obtain access to all of the sequence's elements without causing multiple enumerations over the source.
+> #####Parameters
+> **source:** Source sequence.
+
+> #####Return value
+> Buffer enabling each enumerator to retrieve all elements from the shared source sequence, without duplicating source enumeration side-effects.
+> #####Example
+> 
+            var rng = Enumerable.Range(0, 10).Do(x => Console.WriteLine(x)).Memoize();
+            
+            var e1 = rng.GetEnumerator();
+            
+            Assert.IsTrue(e1.MoveNext());    // Prints 0
+            Assert.AreEqual(0, e1.Current);
+            
+            Assert.IsTrue(e1.MoveNext());    // Prints 1
+            Assert.AreEqual(1, e1.Current);
+            
+            var e2 = rng.GetEnumerator();
+            
+            Assert.IsTrue(e2.MoveNext());    // Doesn't print anything; the side-effect of Do
+            Assert.AreEqual(0, e2.Current);  // has already taken place during e1's iteration.
+            
+            Assert.IsTrue(e1.MoveNext());    // Prints 2
+            Assert.AreEqual(2, e1.Current);
+            
+
+####Memoize``2(System.Collections.Generic.IEnumerable{``0},System.Func{System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``1}})
+Memoizes the source sequence within a selector function where each enumerator can get access to all of the sequence's elements without causing multiple enumerations over the source.
+> #####Parameters
+> **source:** Source sequence.
+
+> **selector:** Selector function with memoized access to the source sequence for each enumerator.
+
+> #####Return value
+> Sequence resulting from applying the selector function to the memoized view over the source sequence.
+
+####Memoize``1(System.Collections.Generic.IEnumerable{``0},System.Int32)
+Creates a buffer with a view over the source sequence, causing a specified number of enumerators to obtain access to all of the sequence's elements without causing multiple enumerations over the source.
+> #####Parameters
+> **source:** Source sequence.
+
+> **readerCount:** Number of enumerators that can access the underlying buffer. Once every enumerator has obtained an element from the buffer, the element is removed from the buffer.
+
+> #####Return value
+> Buffer enabling a specified number of enumerators to retrieve all elements from the shared source sequence, without duplicating source enumeration side-effects.
+
+####Memoize``2(System.Collections.Generic.IEnumerable{``0},System.Int32,System.Func{System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IEnumerable{``1}})
+Memoizes the source sequence within a selector function where a specified number of enumerators can get access to all of the sequence's elements without causing multiple enumerations over the source.
+> #####Parameters
+> **source:** Source sequence.
+
+> **readerCount:** Number of enumerators that can access the underlying buffer. Once every enumerator has obtained an element from the buffer, the element is removed from the buffer.
+
+> **selector:** Selector function with memoized access to the source sequence for a specified number of enumerators.
+
+> #####Return value
+> Sequence resulting from applying the selector function to the memoized view over the source sequence.
+
+####IsEmpty``1(System.Collections.Generic.IEnumerable{``0})
+Determines whether an enumerable sequence is empty.
+> #####Parameters
+> **source:** Source sequence.
+
+> #####Return value
+> true if the sequence is empty; false otherwise.
+
+####Min``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IComparer{``0})
+Returns the minimum value in the enumerable sequence by using the specified comparer to compare values.
+> #####Parameters
+> **source:** Source sequence.
+
+> **comparer:** Comparer used to determine the minimum value.
+
+> #####Return value
+> Minimum value in the sequence.
+
+####MinBy``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1})
+Returns the elements with the minimum key value by using the default comparer to compare key values.
+> #####Parameters
+> **source:** Source sequence.
+
+> **keySelector:** Key selector used to extract the key for each element in the sequence.
+
+> #####Return value
+> List with the elements that share the same minimum key value.
+
+####MinBy``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Collections.Generic.IComparer{``1})
+Returns the elements with the minimum key value by using the specified comparer to compare key values.
+> #####Parameters
+> **source:** Source sequence.
+
+> **keySelector:** Key selector used to extract the key for each element in the sequence.
+
+> **comparer:** Comparer used to determine the minimum key value.
+
+> #####Return value
+> List with the elements that share the same minimum key value.
+
+####Max``1(System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IComparer{``0})
+Returns the maximum value in the enumerable sequence by using the specified comparer to compare values.
+> #####Parameters
+> **source:** Source sequence.
+
+> **comparer:** Comparer used to determine the maximum value.
+
+> #####Return value
+> Maximum value in the sequence.
+
+####MaxBy``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1})
+Returns the elements with the maximum key value by using the default comparer to compare key values.
+> #####Parameters
+> **source:** Source sequence.
+
+> **keySelector:** Key selector used to extract the key for each element in the sequence.
+
+> #####Return value
+> List with the elements that share the same maximum key value.
+
+####MaxBy``2(System.Collections.Generic.IEnumerable{``0},System.Func{``0,``1},System.Collections.Generic.IComparer{``1})
+Returns the elements with the minimum key value by using the specified comparer to compare key values.
+> #####Parameters
+> **source:** Source sequence.
+
+> **keySelector:** Key selector used to extract the key for each element in the sequence.
+
+> **comparer:** Comparer used to determine the maximum key value.
+
+> #####Return value
+> List with the elements that share the same maximum key value.
+
+##Linq.IBuffer`1
+            
 Represents a buffer exposing a shared view over an underlying enumerable sequence.
+            Element type.
+        
 
-
-## T:System.Linq.IYielder`1
-
+##Linq.IYielder`1
+            
 Interface for yielding elements to enumerator.
+            Type of the elements yielded to an enumerator.
+        
+###Methods
 
 
-### M:System.Linq.IYielder`1.Break
-
-Stops the enumeration.
-
-
-#### Returns
-
-Awaitable object for use in an asynchronous method.
-
-
-### M:System.Linq.IYielder`1.Return(value)
-
+####Return(`0)
 Yields a value to the enumerator.
+> #####Parameters
+> **value:** Value to yield return.
 
-| Name | Description |
-| ---- | ----------- |
-| value | *`0*<br>Value to yield return. |
+> #####Return value
+> Awaitable object for use in an asynchronous method.
 
-
-#### Returns
-
-Awaitable object for use in an asynchronous method.
-
+####Break
+Stops the enumeration.
+> #####Return value
+> Awaitable object for use in an asynchronous method.
