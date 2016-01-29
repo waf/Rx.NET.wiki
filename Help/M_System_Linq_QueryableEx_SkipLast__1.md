@@ -1,0 +1,33 @@
+# QueryableEx.SkipLast(*TSource*) Method (IEnumerable(*TSource*), Int32)
+ 
+
+\[Missing <summary> documentation for "M:System.Linq.QueryableEx.SkipLast``1(System.Collections.Generic.IEnumerable{``0},System.Int32)"\]
+
+**Namespace:**&nbsp;<a href="N_System_Linq">System.Linq</a><br />**Assembly:**&nbsp;System.Interactive.Providers (in System.Interactive.Providers.dll) Version: 1.2.0.0
+
+## Syntax
+
+**C#**<br />
+``` C#
+public static IEnumerable<TSource> SkipLast<TSource>(
+	IEnumerable<TSource> source,
+	int count
+)
+
+```
+
+
+#### Parameters
+&nbsp;<dl><dt>source</dt><dd>Type: <a href="http://msdn2.microsoft.com/en-us/library/9eekhta0" target="_blank">System.Collections.Generic.IEnumerable</a>(*TSource*)<br />\[Missing <param name="source"/> documentation for "M:System.Linq.QueryableEx.SkipLast``1(System.Collections.Generic.IEnumerable{``0},System.Int32)"\]</dd><dt>count</dt><dd>Type: <a href="http://msdn2.microsoft.com/en-us/library/td2s409d" target="_blank">System.Int32</a><br />\[Missing <param name="count"/> documentation for "M:System.Linq.QueryableEx.SkipLast``1(System.Collections.Generic.IEnumerable{``0},System.Int32)"\]</dd></dl>
+
+#### Type Parameters
+&nbsp;<dl><dt>TSource</dt><dd>\[Missing <typeparam name="TSource"/> documentation for "M:System.Linq.QueryableEx.SkipLast``1(System.Collections.Generic.IEnumerable{``0},System.Int32)"\]</dd></dl>
+
+#### Return Value
+Type: <a href="http://msdn2.microsoft.com/en-us/library/9eekhta0" target="_blank">IEnumerable</a>(*TSource*)<br />\[Missing <returns> documentation for "M:System.Linq.QueryableEx.SkipLast``1(System.Collections.Generic.IEnumerable{``0},System.Int32)"\]
+
+## See Also
+
+
+#### Reference
+<a href="T_System_Linq_QueryableEx">QueryableEx Class</a><br /><a href="Overload_System_Linq_QueryableEx_SkipLast">SkipLast Overload</a><br /><a href="N_System_Linq">System.Linq Namespace</a><br />

@@ -1,0 +1,36 @@
+# QueryableEx.Throw(*TResult*) Method (IQueryProvider, Exception)
+ 
+
+Returns a sequence that throws an exception upon enumeration.
+
+**Namespace:**&nbsp;<a href="N_System_Linq">System.Linq</a><br />**Assembly:**&nbsp;System.Interactive.Providers (in System.Interactive.Providers.dll) Version: 1.2.0.0
+
+## Syntax
+
+**C#**<br />
+``` C#
+public static IQueryable<TResult> Throw<TResult>(
+	this IQueryProvider provider,
+	Exception exception
+)
+
+```
+
+
+#### Parameters
+&nbsp;<dl><dt>provider</dt><dd>Type: <a href="http://msdn2.microsoft.com/en-us/library/bb535034" target="_blank">System.Linq.IQueryProvider</a><br />Query provider.</dd><dt>exception</dt><dd>Type: <a href="http://msdn2.microsoft.com/en-us/library/c18k6c59" target="_blank">System.Exception</a><br />Exception to throw upon enumerating the resulting sequence.</dd></dl>
+
+#### Type Parameters
+&nbsp;<dl><dt>TResult</dt><dd>Result sequence element type.</dd></dl>
+
+#### Return Value
+Type: <a href="http://msdn2.microsoft.com/en-us/library/bb351562" target="_blank">IQueryable</a>(*TResult*)<br />Sequence that throws the specified exception upon enumeration.
+
+#### Usage Note
+In Visual Basic and C#, you can call this method as an instance method on any object of type <a href="http://msdn2.microsoft.com/en-us/library/bb535034" target="_blank">IQueryProvider</a>. When you use instance method syntax to call this method, omit the first parameter. For more information, see <a href="http://msdn.microsoft.com/en-us/library/bb384936.aspx">Extension Methods (Visual Basic)</a> or <a href="http://msdn.microsoft.com/en-us/library/bb383977.aspx">Extension Methods (C# Programming Guide)</a>.
+
+## See Also
+
+
+#### Reference
+<a href="T_System_Linq_QueryableEx">QueryableEx Class</a><br /><a href="Overload_System_Linq_QueryableEx_Throw">Throw Overload</a><br /><a href="N_System_Linq">System.Linq Namespace</a><br />
