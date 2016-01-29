@@ -1,0 +1,72 @@
+AsyncEnumerable.Average&lt;TSource> Method (IAsyncEnumerable&lt;TSource>, Func&lt;TSource, Single>, CancellationToken)
+======================================================================================================================
+
+[Missing &lt;summary> documentation for "M:System.Linq.AsyncEnumerable.Average``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Func{``0,System.Single},System.Threading.CancellationToken)"]
+
+
+**Namespace:** [System.Linq][1]  
+**Assembly:** System.Interactive.Async (in System.Interactive.Async.dll)
+
+Syntax
+------
+
+```csharp
+public static Task<float> Average<TSource>(
+	this IAsyncEnumerable<TSource> source,
+	Func<TSource, float> selector,
+	CancellationToken cancellationToken
+)
+
+```
+
+#### Parameters
+
+##### *source*
+Type: [System.Collections.Generic.IAsyncEnumerable][2]&lt;**TSource**>  
+
+[Missing &lt;param name="source"/> documentation for "M:System.Linq.AsyncEnumerable.Average``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Func{``0,System.Single},System.Threading.CancellationToken)"]
+
+
+##### *selector*
+Type: [System.Func][3]&lt;**TSource**, [Single][4]>  
+
+[Missing &lt;param name="selector"/> documentation for "M:System.Linq.AsyncEnumerable.Average``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Func{``0,System.Single},System.Threading.CancellationToken)"]
+
+
+##### *cancellationToken*
+Type: [System.Threading.CancellationToken][5]  
+
+[Missing &lt;param name="cancellationToken"/> documentation for "M:System.Linq.AsyncEnumerable.Average``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Func{``0,System.Single},System.Threading.CancellationToken)"]
+
+
+#### Type Parameters
+
+##### *TSource*
+
+[Missing &lt;typeparam name="TSource"/> documentation for "M:System.Linq.AsyncEnumerable.Average``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Func{``0,System.Single},System.Threading.CancellationToken)"]
+
+
+#### Return Value
+Type: [Task][6]&lt;[Single][4]>  
+
+[Missing &lt;returns> documentation for "M:System.Linq.AsyncEnumerable.Average``1(System.Collections.Generic.IAsyncEnumerable{``0},System.Func{``0,System.Single},System.Threading.CancellationToken)"]
+
+#### Usage Note
+In Visual Basic and C#, you can call this method as an instance method on any object of type [IAsyncEnumerable][2]&lt;**TSource**>. When you use instance method syntax to call this method, omit the first parameter. For more information, see [Extension Methods (Visual Basic)][7] or [Extension Methods (C# Programming Guide)][8].
+
+See Also
+--------
+
+#### Reference
+[AsyncEnumerable Class][9]  
+[System.Linq Namespace][1]  
+
+[1]: ../README.md
+[2]: ../../System.Collections.Generic/IAsyncEnumerable_1/README.md
+[3]: http://msdn.microsoft.com/en-us/library/bb549151
+[4]: http://msdn.microsoft.com/en-us/library/3www918f
+[5]: http://msdn.microsoft.com/en-us/library/dd384802
+[6]: http://msdn.microsoft.com/en-us/library/dd321424
+[7]: http://msdn.microsoft.com/en-us/library/bb384936.aspx
+[8]: http://msdn.microsoft.com/en-us/library/bb383977.aspx
+[9]: README.md
